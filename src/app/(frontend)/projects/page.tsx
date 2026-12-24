@@ -7,7 +7,7 @@ export default async function Projects() {
   return (
     <section className="wrap section index">
       <h1>
-        Projects<em>.</em>
+        Projects.
       </h1>
       <ProjectList
         divisions={divisions.map((d) => ({ name: d.name, slug: d.slug || '' }))}

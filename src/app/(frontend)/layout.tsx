@@ -3,26 +3,18 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { getSite } from '@/lib/data'
 import { Navigation } from './Navigation'
-import './plain.css'
+import './site.css'
 
-const display = localFont({
-  src: '../../../node_modules/@fontsource/michroma/files/michroma-latin-400-normal.woff2',
-  variable: '--display',
-})
-const body = localFont({
-  src: '../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
-  variable: '--body',
+const sans = localFont({
+  src: '../../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2',
+  variable: '--sans',
   weight: '100 900',
-})
-const sub = localFont({
-  src: '../../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2',
-  variable: '--sub',
-  weight: '100 900',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
 })
 const mono = localFont({
-  src: '../../../node_modules/@fontsource-variable/roboto-mono/files/roboto-mono-latin-wght-normal.woff2',
+  src: '../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--mono',
-  weight: '100 700',
+  weight: '100 800',
 })
 export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const s = await getSite()
   return (
-    <html lang="en" className={[display.variable, body.variable, sub.variable, mono.variable].join(' ')}>
+    <html lang="en" className={sans.variable + ' ' + mono.variable}>
       <body>
         <a className="skip" href="#main">
           Skip to content

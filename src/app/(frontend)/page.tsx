@@ -1,4 +1,5 @@
 import { to } from '@/lib/to'
+import { Fragment } from 'react'
 import { getDivisions, getHome, getProjects } from '@/lib/data'
 import { Arrow, Card, Stats } from './Card'
 import { Intro, Ticker } from './Navigation'
@@ -13,8 +14,13 @@ export default async function Home() {
         <div className="lead">
           <div className="label mark">{divisions.map((d) => d.name).join('  /  ')}</div>
           <h1>
-            {h.heroTitle.replace(/\.$/, '')}
-            {h.heroTitle.endsWith('.') && <em>.</em>}
+            {h.heroTitle.split(' ').map((word, i) => (
+              <Fragment key={i}>
+                <span className="wipe" style={{ animationDelay: i * 90 + 'ms' }}>
+                  {word}
+                </span>{' '}
+              </Fragment>
+            ))}
           </h1>
           <p>{h.heroText}</p>
           <a className="solid" href={to('/projects')}>
@@ -30,7 +36,7 @@ export default async function Home() {
       <section className="wrap section" id="featured">
         <div className="line">
           <h2>
-            Featured projects<em>.</em>
+            Featured projects.
           </h2>
           <a className="label more" href={to('/projects')}>
             View all <Arrow />
@@ -46,7 +52,7 @@ export default async function Home() {
       </section>
       <section id="divisions" className="wrap section">
         <h2>
-          Divisions<em>.</em>
+          Divisions.
         </h2>
         {divisions.map((d) => (
           <details key={d.id}>

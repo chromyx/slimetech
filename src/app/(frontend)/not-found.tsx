@@ -5,7 +5,7 @@ export default function Missing() {
     <section className="wrap section missing">
       <div className="label mark">Page not found</div>
       <h1>
-        404<em>.</em>
+        404.
       </h1>
       <a href={to('/')} className="solid">
         Return home <Arrow />

@@ -1,4 +1,5 @@
 import { to } from '@/lib/to'
+import { CountUp } from './CountUp'
 import type { Media, Project } from '@/payload-types'
 export function Arrow() {
   return (
@@ -8,10 +9,10 @@ export function Arrow() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="2"
       aria-hidden="true"
     >
-      <path d="M4 20 20 4M5 4h15v15" />
+      <path d="M7 7h10v10M7 17 17 7" />
     </svg>
   )
 }
@@ -71,7 +72,9 @@ export function Stats({ items }: { items: Project['metrics'] }) {
     <dl>
       {items.map((s) => (
         <div key={s.id}>
-          <dt>{s.value}</dt>
+          <dt>
+            <CountUp value={s.value} />
+          </dt>
           <dd>{s.label}</dd>
         </div>
       ))}

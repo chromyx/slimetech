@@ -34,13 +34,21 @@ export default async function ProjectPage({ params }: Props) {
       </div>
       <h1>
         {p.title}
-        <em>.</em>
       </h1>
       <div className="abstract">
         <h2>{p.headline}</h2>
         <p>{p.summary}</p>
       </div>
       {p.disclaimer && <aside>{p.disclaimer}</aside>}
+      {teaser && (
+        <div className="redacted">
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+          <span className="label">No further information on record.</span>
+        </div>
+      )}
       <Picture media={cover} priority />
       {!teaser && (
         <>

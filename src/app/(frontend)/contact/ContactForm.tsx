@@ -9,7 +9,7 @@ export default function ContactForm() {
     return (
       <div role="status">
         <h2>
-          Message sent<em>.</em>
+          Message sent.
         </h2>
         <button className="outline" onClick={() => set('idle')}>
           Send another
