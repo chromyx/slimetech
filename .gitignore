@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env*.local
+/data/
+/uploads/
+/test-results/
+.DS_Store
+AGENTS.md
+CLAUDE.md
+/out/
