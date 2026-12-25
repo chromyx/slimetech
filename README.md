@@ -41,7 +41,7 @@ npm run dev
 - `src/lib/data.ts`: the functions pages use to get content
 - `src/endpoints/contact.ts`: the contact form
 - `src/seed`, `seed-assets`: first content, images and 3D models
-- `docs/API.md`: the API · `docs/BRAND.md`: the brand
+- `docs/API.md`: the API · `docs/BRAND.md`: the brand · `docs/DESIGN.md`: how the site looks and why
 - `data/` and `uploads/`: the live database and files. Not in git: **back these two up on the server.**
 
 Stack: Next.js 16, React 19, Payload CMS 3, SQLite, TypeScript.

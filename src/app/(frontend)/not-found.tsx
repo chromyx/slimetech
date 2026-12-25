@@ -1,14 +1,11 @@
 import { to } from '@/lib/to'
-import { Arrow } from './Card'
 export default function Missing() {
   return (
-    <section className="wrap section missing">
-      <div className="label mark">Page not found</div>
-      <h1>
-        404.
-      </h1>
-      <a href={to('/')} className="solid">
-        Return home <Arrow />
+    <section className="black opening">
+      <p className="label">404</p>
+      <h1>This page does not exist.</h1>
+      <a href={to('/projects')} className="button">
+        View projects
       </a>
     </section>
   )

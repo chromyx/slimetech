@@ -10,6 +10,7 @@ export async function mount(
   model: Models3D,
   signal: AbortSignal,
   ready: () => void,
+  quiet = false,
 ) {
   if (signal.aborted || !model.url) return
   const response = await fetch(model.url, { signal })
@@ -90,12 +91,15 @@ export async function mount(
     ty = 0,
     lift = 0,
     frame = 0,
+    last = 0,
     visible = false,
     first = true
   function schedule() {
     if (visible && !frame && !document.hidden) frame = requestAnimationFrame(draw)
   }
-  function draw() {
+  // Time to settle, in ms. The same on every screen, whatever its refresh rate.
+  const settle = quiet ? 1100 : 280
+  function draw(now: number) {
     frame = 0
     if (!visible || signal.aborted) return
     const rect = canvas.getBoundingClientRect()
@@ -103,10 +107,12 @@ export async function mount(
       1,
       Math.max(0, (innerHeight * 0.5 - rect.top - rect.height * 0.5) / (innerHeight * 0.55)),
     )
-    const target = canvas.dataset.expanded === 'true' ? 1 : Math.sin(Math.PI * travel)
-    x += (tx - x) * 0.13
-    y += (ty - y) * 0.13
-    lift += (target - lift) * 0.16
+    const target = canvas.dataset.expanded === 'true' ? 1 : Math.sin(Math.PI * travel) * (quiet ? 0.4 : 1)
+    const ease = 1 - Math.exp(-Math.min(50, now - last) / settle)
+    last = now
+    x += (tx - x) * ease
+    y += (ty - y) * ease
+    lift += (target - lift) * ease
     for (const p of parts) p.node.position.copy(p.base).addScaledVector(p.delta, lift)
     const angle = 0.62 + x * 0.35,
       elev = 0.52 - y * 0.22

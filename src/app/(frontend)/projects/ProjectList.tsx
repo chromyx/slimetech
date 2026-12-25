@@ -18,7 +18,7 @@ export function ProjectList({
   projects,
 }: {
   divisions: { name: string; slug: string }[]
-  projects: { id: number; divisions: string[]; card: React.ReactNode }[]
+  projects: { id: number; divisions: string[]; row: React.ReactNode }[]
 }) {
   const asked = useSyncExternalStore(subscribe, fromAddress, () => '')
   const selected = divisions.some((d) => d.slug === asked) ? asked : ''
@@ -45,12 +45,12 @@ export function ProjectList({
           )
         })}
       </nav>
-      <div className="grid">
+      <ol className="index">
         {visible.map((p) => (
-          <Fragment key={p.id}>{p.card}</Fragment>
+          <Fragment key={p.id}>{p.row}</Fragment>
         ))}
-        {!visible.length && <p>No projects in this division.</p>}
-      </div>
+      </ol>
+      {!visible.length && <p>No projects in this division yet.</p>}
     </>
   )
 }

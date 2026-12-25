@@ -1,17 +1,14 @@
 'use client'
 import { to } from '@/lib/to'
 import { useState } from 'react'
-import { Arrow } from '../Card'
 export default function ContactForm() {
   const [state, set] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [errors, report] = useState<Record<string, string>>({})
   if (state === 'sent')
     return (
       <div role="status">
-        <h2>
-          Message sent.
-        </h2>
-        <button className="outline" onClick={() => set('idle')}>
+        <h2>Message sent.</h2>
+        <button className="button" onClick={() => set('idle')}>
           Send another
         </button>
       </div>
@@ -83,9 +80,8 @@ export default function ContactForm() {
         )
       })}
       {errors.form && <p role="alert">{errors.form}</p>}
-      <button className="solid" disabled={state === 'sending'}>
+      <button className="button red" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : 'Send message'}
-        <Arrow />
       </button>
     </form>
   )

@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import type { Models3D } from '@/payload-types'
+
+// In the hero it stays behind the text: dimmer, slower, no controls, and phones only get the still picture.
 export function Viewer({ model, hero = false }: { model: Models3D; hero?: boolean }) {
   const poster = typeof model.poster === 'object' ? model.poster : null
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -20,6 +22,7 @@ export function Viewer({ model, hero = false }: { model: Models3D; hero?: boolea
       return
     if (mode === 'fallback') return
     if (innerWidth < 900 && mode !== 'load' && poster?.url) {
+      if (hero) return
       change('prompt')
       return
     }
@@ -31,7 +34,7 @@ export function Viewer({ model, hero = false }: { model: Models3D; hero?: boolea
       if (!el.getContext('webgl2', { antialias: true, alpha: true, failIfMajorPerformanceCaveat: true }))
         return change('fallback')
       import('./hologram')
-        .then(({ mount }) => mount(el, model, controller.signal, () => set(true)))
+        .then(({ mount }) => mount(el, model, controller.signal, () => set(true), hero))
         .catch(() => change('fallback'))
     })
     observer.observe(el)
@@ -48,9 +51,9 @@ export function Viewer({ model, hero = false }: { model: Models3D; hero?: boolea
       observer.disconnect()
       controller.abort()
     }
-  }, [model, mode, poster])
+  }, [model, mode, poster, hero])
   return (
-    <figure className={'viewer ' + (hero ? 'primary ' : '') + (ready ? 'ready' : '')}>
+    <figure className={'viewer ' + (hero ? 'behind ' : '') + (ready ? 'ready' : '')}>
       <div className="viewport">
         {poster?.url && (
           <img
@@ -67,40 +70,19 @@ export function Viewer({ model, hero = false }: { model: Models3D; hero?: boolea
           role="img"
           aria-hidden={!ready}
         />
-        <div className="sights" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
       </div>
-      <figcaption>
-        <span className="label">
-          <b aria-hidden="true" /> {model.title}
-        </span>
-        {poster?.caption && <span>{poster.caption}</span>}
-        {mode === 'prompt' && (
-          <button className="label" onClick={() => change('load')}>
-            View in 3D ↗
-          </button>
-        )}
-        {mode === 'load' && !ready && <span role="status">Loading 3D…</span>}
-        {ready && (
-          <button className="label" aria-pressed={expanded} onClick={() => expand(!expanded)}>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path d="m1 6 9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4" />
-            </svg>
-            {expanded ? 'Assemble' : 'Explode'}
-          </button>
-        )}
-      </figcaption>
+      {!hero && (
+        <figcaption className="label">
+          <span>{poster?.caption || model.title}</span>
+          {mode === 'prompt' && <button onClick={() => change('load')}>View in 3D</button>}
+          {mode === 'load' && !ready && <span role="status">Loading 3D…</span>}
+          {ready && (
+            <button aria-pressed={expanded} onClick={() => expand(!expanded)}>
+              Separate parts
+            </button>
+          )}
+        </figcaption>
+      )}
     </figure>
   )
 }

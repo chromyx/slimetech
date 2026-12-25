@@ -26,7 +26,7 @@ Suggested hierarchy:
 - Technical: Roboto Mono, 9–10 pt
 
 ### On the website
-The site uses its own, heavier set: Archivo at its widest and blackest (125% width, weight 900, capitals) for headlines, Archivo Regular for text, JetBrains Mono for labels. Red is kept for buttons, the hologram and anything classified. Project pictures are black and white until pointed at.
+The site is quieter than print: Inter for headlines and text, Roboto Mono for labels, Michroma only beside the symbol in the header. The rules are in `DESIGN.md`.
 
 ## Clear space and sizing
 Keep clear space around the logo at least equal to the height of the S symbol's narrowest central gap. Do not stretch, skew, rotate, add unapproved outlines, or change the wordmark letter spacing. For small uses, prefer the symbol alone.
