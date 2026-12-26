@@ -16,7 +16,7 @@ export default async function Contact() {
       {process.env.STATIC_SITE !== '1' ? (
         <ContactForm />
       ) : s.contactEmail ? (
-        <a className="button red" href={'mailto:' + s.contactEmail}>
+        <a className="button" href={'mailto:' + s.contactEmail}>
           {s.contactEmail}
         </a>
       ) : (

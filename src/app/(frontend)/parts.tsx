@@ -23,7 +23,7 @@ export function Arrow() {
 export function Brand({ name }: { name: string }) {
   return (
     <a className="brand" href={to('/')}>
-      <img src={to('/brand/SLIMETECH_Symbol_White.svg')} alt="" width="1000" height="1000" />
+      <img src={to('/brand/SLIMETECH_Symbol.svg')} alt="" width="1000" height="1000" />
       {name}
     </a>
   )

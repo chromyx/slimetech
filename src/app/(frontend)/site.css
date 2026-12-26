@@ -123,10 +123,10 @@ h1 {
   gap: 20px;
   min-height: 52px;
   padding: 0 24px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--red);
   border-radius: 2px;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--red);
+  color: var(--black);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -141,17 +141,9 @@ h1 {
   height: 20px;
 }
 .button:hover {
-  background: var(--bg);
-  color: var(--ink);
-}
-.button.red {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--black);
-}
-.button.red:hover {
   background: var(--ink);
   border-color: var(--ink);
+  color: var(--bg);
 }
 .link {
   display: inline-flex;
@@ -161,8 +153,11 @@ h1 {
   border-bottom: 1px solid var(--rule);
   transition: border-color 0.2s;
 }
+.link svg {
+  color: var(--red);
+}
 .link:hover {
-  border-color: var(--ink);
+  border-color: var(--red);
 }
 
 /* Header and menu */
@@ -219,6 +214,9 @@ header > nav a {
 header > nav a:hover,
 header > nav a[aria-current] {
   color: var(--ink);
+}
+header > nav a[aria-current] {
+  box-shadow: inset 0 -2px var(--red);
 }
 .toggle {
   display: none;
@@ -331,7 +329,7 @@ html:has(dialog[open]) {
 }
 .behind:not(.ready) img,
 .behind.ready canvas {
-  opacity: 0.45;
+  opacity: 0.85;
 }
 .viewer figcaption {
   display: flex;
@@ -411,6 +409,17 @@ figcaption {
 summary h3 {
   font-size: clamp(44px, 5vw, 88px);
 }
+/* Red is legible on white only at this size, never on the small labels */
+.row a {
+  transition: color 0.2s;
+}
+.row:hover a,
+.row a:focus-visible,
+.next:hover h2,
+summary:hover h3,
+[open] > summary h3 {
+  color: var(--red);
+}
 .row a::after {
   content: '';
   position: absolute;
@@ -486,8 +495,8 @@ summary::after {
   right: 0;
   top: 50%;
   width: 24px;
-  height: 1px;
-  background: currentColor;
+  height: 2px;
+  background: var(--red);
 }
 summary::after {
   transform: rotate(90deg);
@@ -537,7 +546,7 @@ summary::after {
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 12px;
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--red);
   padding-top: 20px;
 }
 .stats dd {
@@ -634,7 +643,7 @@ footer nav a:hover {
   color: var(--ink);
 }
 .filters a[aria-current] {
-  border-color: var(--ink);
+  border-color: var(--red);
 }
 
 /* Project briefing */
@@ -737,14 +746,11 @@ footer nav a:hover {
   flex: none;
   width: 0.6em;
   height: 0.6em;
-  color: var(--dim);
+  color: var(--red);
   transition: color 0.2s;
 }
 .next svg path {
   vector-effect: non-scaling-stroke;
-}
-.next:hover svg {
-  color: var(--ink);
 }
 .next:focus-visible {
   outline-offset: -4px;

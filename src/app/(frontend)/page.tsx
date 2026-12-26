@@ -110,7 +110,7 @@ export default async function Home() {
 
       <section className="black call">
         <h2>{h.contactTitle}</h2>
-        <a className="button red" href={to('/contact')}>
+        <a className="button" href={to('/contact')}>
           Contact us
         </a>
       </section>

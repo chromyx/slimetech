@@ -80,7 +80,7 @@ export default function ContactForm() {
         )
       })}
       {errors.form && <p role="alert">{errors.form}</p>}
-      <button className="button red" disabled={state === 'sending'}>
+      <button className="button" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : 'Send message'}
       </button>
     </form>

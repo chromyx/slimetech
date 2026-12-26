@@ -49,7 +49,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <main id="main">{children}</main>
         <footer className="grid">
           <a className="logo" href={to('/')}>
-            <img src={to('/brand/SLIMETECH_White.svg')} alt={s.name + ', home'} width="2400" height="900" />
+            <img src={to('/brand/SLIMETECH_Primary_For_Dark.svg')} alt={s.name + ', home'} width="2400" height="900" />
           </a>
           <nav aria-labelledby="f-projects">
             <h2 id="f-projects" className="label">

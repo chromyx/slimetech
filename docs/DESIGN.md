@@ -22,7 +22,7 @@ The previous Slime Tech site worked against this: capitals at the heaviest weigh
 ## Rules here
 
 - **Colour.** Black `#0B0B0B` and white `#FFFFFF`, in full-width bands that alternate. Steel `#9CA3AF` is secondary text on black. On white it is only 2.5:1 and unreadable, so secondary text there is a darker steel, `#5B626D` (6:1).
-- **Red** `#FF0000` is one thing per screen: the hologram, the contact button, or a classified picture. The logo in the header and footer is white for this reason.
+- **Red** `#FF0000` marks the brand and what you can act on: the logo, buttons, the hologram, arrows and plus signs, the current or hovered item, and the lines above numbers. Never for body text or small labels: on white it is only 4:1. Text on red is black.
 - **Type.** Inter 400 for everything, 500 for small interface text. Roboto Mono for labels: codes, status, year, division. Michroma only beside the symbol in the header.
 - **Grid.** 12 columns, 24 px gaps, 32 px gutters (20 px on a phone). 1 px dividers. Corners 2 px.
 - **Motion.** Colour and opacity, 0.2 s. The hologram is the only thing that moves.
